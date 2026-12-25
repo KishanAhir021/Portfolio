@@ -25,17 +25,17 @@ Update this file as work continues: check completed items, add a short note only
 
 ## Admin
 
-- [x] Add first-run setup, sign-in, signed HttpOnly sessions, password change, and logout routes.
+- [x] Add first-run setup, username/password sign-in, signed HttpOnly sessions, password change, and logout routes. Production setup requires a one-time `ADMIN_SETUP_TOKEN`.
 - [x] Add profile, services, process, experience, education, skills, FAQ, and SEO editing.
 - [x] Add project visibility and ordering controls, theme/accent controls, design previews, message inbox, and image upload route.
-- [x] Protect admin APIs; unauthenticated content request returned HTTP 401.
+- [x] Protect admin content and upload APIs with signed-session checks. The `/admin` shell is public and presents the setup or sign-in form; protected data stays behind the session.
 - [ ] Complete a signed-in browser pass for setup, login, edits, logout, uploads, and message management.
 - [ ] Configure a separate `admin.[domain]` host if desired. Current admin route is `/admin` on the main host.
 
 ## Security and deployment
 
 - [x] Add `.env.example` with variable names only and keep `.env*` ignored.
-- [x] Add password hashing, signed sessions, server-side validation, upload type/size checks, rate checks, and security headers.
+- [x] Add password hashing, signed sessions, server-side validation, upload type/size checks, rate checks, security headers, and a production first-admin setup token.
 - [x] Upgrade Next.js to patched 15.5.31; use patched PostCSS and Sharp overrides.
 - [x] Run `npm audit --audit-level=moderate`: 0 vulnerabilities.
 - [x] Run `npm run build` successfully after final source changes.
@@ -82,3 +82,6 @@ Update this file as work continues: check completed items, add a short note only
 - `npm run build` passed after the latest design-scene edits.
 - The `npm run lint` script currently starts Next.js's interactive ESLint setup because no ESLint configuration exists; it was cancelled without changing project files.
 - `/admin` first-run setup renders. A signed-in pass still needs Kishan to choose the first admin password; no password was created during this check.
+
+- Latest admin security build passed. A live route response check was blocked because port 3000 was occupied by the existing local server and unreachable from this shell.
+

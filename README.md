@@ -16,7 +16,7 @@ The project is designed as a full-stack Next.js application. The frontend serves
 
 - **Theme controls:** Dark and light themes with configurable accent colours.
 
-- **Private admin area:** First-time setup, sign-in, content editing, project visibility and ordering, design controls, uploads, and contact message inbox.
+- **Private admin area:** Username/password setup and sign-in, content editing, project visibility and ordering, design controls, uploads, and contact message inbox. Production first-time setup requires a one-time environment token.
 
 - **Contact flow:** Validated contact form with spam checks, local message storage, and optional Resend notifications.
 
@@ -126,7 +126,7 @@ Run these commands from the repository root:
    npm run dev
    ```
 
-5. Open [http://localhost:3000](http://localhost:3000). Open `/admin` and choose a strong first admin password to initialize the private workspace.
+5. Open [http://localhost:3000](http://localhost:3000). Open `/admin`, enter a username and a strong password, and create the local admin account. Local setup does not require the production setup token.
 
 6. To create an optimized production build locally:
 
@@ -143,6 +143,7 @@ Run these commands from the repository root:
 | --- | --- |
 | `DATABASE_URL` | Neon Postgres connection string. Without it, local development uses `.data/`. |
 | `SESSION_SECRET` | Private random signing key with at least 32 characters. |
+| `ADMIN_SETUP_TOKEN` | One-time secret required to create the first admin account in production. Remove it from Vercel after setup. |
 | `SITE_URL` | Public HTTPS origin used for canonical URLs and sitemap entries. |
 | `BLOB_READ_WRITE_TOKEN` | Optional Vercel Blob token for durable production uploads. |
 | `RESEND_API_KEY` | Optional Resend API key for contact email notifications. |
@@ -153,9 +154,9 @@ For production, configure Neon before relying on saved content or admin credenti
 ## Deployment outline
 
 1. Push the repository to GitHub and import it into Vercel.
-2. Set the required environment variables in Vercel. Use Neon for durable content and admin storage.
+2. Set the required environment variables in Vercel. Use Neon for durable content and admin storage. Set a private `ADMIN_SETUP_TOKEN` before the first deploy so a visitor cannot claim the initial admin account.
 3. Deploy and set `SITE_URL` to the resulting HTTPS origin, then redeploy.
-4. Open `/admin` on the deployed site and create the first admin password.
+4. Open `/admin` on the deployed site and enter your username, password, and `ADMIN_SETUP_TOKEN`. After setup succeeds, remove `ADMIN_SETUP_TOKEN` from Vercel and redeploy.
 5. Test an edit, an upload if Blob is configured, and a contact message. Add a custom domain later if desired.
 
 The admin area is served from `/admin` on the same host. A separate `admin.[domain]` host is not configured.

@@ -28,5 +28,18 @@ export async function saveContent(value) {
   else { await writeFile(file, JSON.stringify(value, null, 2)); }
   revalidatePath('/', 'layout'); return value;
 }
-export async function getAdminHash(){initialized ||= init();await initialized;if(process.env.DATABASE_URL){const sql=neon(process.env.DATABASE_URL);const rows=await sql`SELECT value FROM portfolio_store WHERE key='admin'`;return rows[0]?.value?.password||null;}try{return JSON.parse(await readFile(path.join(process.cwd(),'.data','admin.json'),'utf8')).password||null;}catch{return null;}}
-export async function saveAdminHash(password){initialized ||= init();await initialized;if(process.env.DATABASE_URL){const sql=neon(process.env.DATABASE_URL);await sql`INSERT INTO portfolio_store (key,value,updated_at) VALUES ('admin',${JSON.stringify({password})}::jsonb,now()) ON CONFLICT (key) DO UPDATE SET value=excluded.value,updated_at=now()`;return;}await writeFile(path.join(process.cwd(),'.data','admin.json'),JSON.stringify({password}));}
+export async function getAdminAccount(){
+  initialized ||= init(); await initialized;
+  let value;
+  if(process.env.DATABASE_URL){const sql=neon(process.env.DATABASE_URL);const rows=await sql`SELECT value FROM portfolio_store WHERE key='admin'`;value=rows[0]?.value;}
+  else{try{value=JSON.parse(await readFile(path.join(process.cwd(),'.data','admin.json'),'utf8'));}catch{return null;}}
+  if(!value?.password)return null;
+  return {username:typeof value.username==='string'?value.username:'admin',password:value.password};
+}
+export async function getAdminHash(){return (await getAdminAccount())?.password||null;}
+export async function saveAdminAccount(account){
+  initialized ||= init(); await initialized;
+  if(process.env.DATABASE_URL){const sql=neon(process.env.DATABASE_URL);await sql`INSERT INTO portfolio_store (key,value,updated_at) VALUES ('admin',${JSON.stringify(account)}::jsonb,now()) ON CONFLICT (key) DO UPDATE SET value=excluded.value,updated_at=now()`;return;}
+  await writeFile(path.join(process.cwd(),'.data','admin.json'),JSON.stringify(account));
+}
+export async function saveAdminHash(password){const current=await getAdminAccount();await saveAdminAccount({username:current?.username||'admin',password});}
