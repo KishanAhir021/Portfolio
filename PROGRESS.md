@@ -75,7 +75,7 @@ Update this file as work continues: check completed items, add a short note only
 - [x] `00d8f9f` — Harden dependencies and record deploy checks
 - [x] `1533285` — Add scroll-driven home interactions
 - [x] `e5c74ba` — Align education and missing project links
-- [ ] Commit pending WebGL, Terrain, Layers, Orbit, and checklist changes.
+- [x] `475fe39` — Add interactive portfolio design scenes and record remaining checks.
 
 ## Current verification notes
 
