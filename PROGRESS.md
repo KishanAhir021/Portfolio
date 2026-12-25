@@ -17,8 +17,8 @@ Update this file as work continues: check completed items, add a short note only
 - [x] Add CSS visual treatments and authenticated previews for Blueprint, Liquid, Orbit, Terrain, and Layers.
 - [x] Add contact form, local message inbox storage, optional Resend email notification, and spam checks.
 - [x] Add robots.txt, sitemap, per-page metadata, canonical links, Open Graph metadata, and structured data.
-- [ ] Implement the requested pinned project stacking transition.
-- [ ] Implement horizontal pinned services and the pinned animated process timeline.
+- [x] Implement pinned project stacking on desktop, with regular cards on phones and for reduced motion.
+- [x] Implement horizontal pinned services and the animated process line/steps on desktop; preserve normal flow on phones.
 - [ ] Implement real WebGL liquid-metal, draggable Orbit projects, moving Terrain wireframe, and separated 3D Layers scenes.
 
 ## Admin
@@ -37,6 +37,7 @@ Update this file as work continues: check completed items, add a short note only
 - [x] Upgrade Next.js to patched 15.5.31; use patched PostCSS and Sharp overrides.
 - [x] Run `npm audit --audit-level=moderate`: 0 vulnerabilities.
 - [x] Run `npm run build` successfully after final source changes.
+- [x] Re-run the production build after adding scroll scenes; build completed successfully.
 - [x] Document local setup and production service variables in README.
 - [ ] Choose the domain and set `SITE_URL` in Vercel.
 - [ ] Configure Node.js 22 or newer and set a random `SESSION_SECRET` of at least 32 characters in Vercel.
@@ -53,6 +54,7 @@ Update this file as work continues: check completed items, add a short note only
 - [x] Check for horizontal overflow at 390, 820, 1366×640, 1440×900, and 1840×900.
 - [x] Inspect dark and light screenshots on phone and desktop widths.
 - [x] Check browser console: no warnings or errors.
+- [ ] Visually inspect the new scroll scenes in a local browser. The CUA preview could not reach the local server (`ERR_CONNECTION_TIMED_OUT`); prior route and viewport checks predate these changes.
 - [ ] Run a full dark/light screenshot matrix at every requested viewport.
 - [ ] Measure load time and CLS on a mid-range phone against the 2.5 s and 0.1 targets.
 - [ ] Verify Neon, Blob, and Resend with production credentials.
@@ -68,3 +70,4 @@ Update this file as work continues: check completed items, add a short note only
 - [x] `f269995` — Build personal portfolio and admin foundation
 - [x] `a0b7a2d` — Add editable content, design previews, and SEO
 - [x] `00d8f9f` — Harden dependencies and record deploy checks
+- [ ] Commit the scroll scene implementation and updated checklist.
