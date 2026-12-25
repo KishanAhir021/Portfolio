@@ -1,29 +1,172 @@
-# Kishankumar Gojiya portfolio
+# Kishankumar Gojiya — Portfolio
 
-Personal portfolio and private admin app built with Next.js 15 App Router, React 19, JavaScript, and Tailwind CSS 3.
+A personal portfolio for **Kishankumar Gojiya**, a Java Developer and IT Engineering student in Gandhinagar, Gujarat. The site presents his background, skills, services, education, and project work, with a private admin area for maintaining portfolio content.
 
-## Run locally
+The project is designed as a full-stack Next.js application. The frontend serves the public site and admin UI; server-side modules handle authentication, content storage, uploads, validation, and optional email notifications.
 
-1. Install Node.js 22 or newer.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env.local`. Keep the values blank for local JSON storage, or add service credentials as described below.
-4. Run `npm run dev` and open `http://localhost:3000`.
-5. Open `/admin` and create the first admin password. Use a password of at least 12 characters.
+## Features
 
-Without `DATABASE_URL`, site content, messages, the admin password hash, and a generated local session key live in the ignored `.data` folder. Back up that folder if you use the local store.
+- **Portfolio pages:** Home, projects, project case studies, services, about, and contact.
 
-## Production services
+- **Interactive home page:** Blueprint hero, animated project and service sections, process steps, education timeline, grouped skills, and FAQs.
 
-- **Neon:** set `DATABASE_URL`. The app creates its `portfolio_store` key/value table on first use and stores the content and admin hash there.
-- **Vercel Blob:** set `BLOB_READ_WRITE_TOKEN` to keep uploaded images on Vercel Blob. Local uploads go to `public/uploads` and are not durable on Vercel.
-- **Resend:** set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` to send contact notifications. Verify the sender domain in Resend first.
-- **Site URL:** set `SITE_URL` to the final HTTPS origin so canonical links and the sitemap use the deployed domain.
-- **Sessions:** set `SESSION_SECRET` to a private random value with at least 32 characters. Keep all values in Vercel project environment settings, never in Git.
+- **Five visual designs:** Blueprint, Liquid, Orbit, Terrain, and Layers. Admins can preview designs and choose the public design.
 
-Deploy the repository to Vercel after setting production environment variables. Create the custom domain in Vercel and then add the DNS records Vercel provides. `admin.[domain]` is not configured yet; the admin is available at `/admin` on the same origin.
+- **Project browsing:** Category filters, animated cards, and a draggable, keyboard-operable Orbit presentation.
+
+- **Theme controls:** Dark and light themes with configurable accent colours.
+
+- **Private admin area:** First-time setup, sign-in, content editing, project visibility and ordering, design controls, uploads, and contact message inbox.
+
+- **Contact flow:** Validated contact form with spam checks, local message storage, and optional Resend notifications.
+
+- **SEO and accessibility:** Per-page metadata, canonical URLs, sitemap, robots rules, structured data, keyboard focus styles, and reduced-motion support.
+
+- **Local development storage:** When no database URL is configured, the app stores local content in an ignored `.data/` folder.
+
+## Technology stack
+
+### Frontend
+
+The frontend is the public portfolio and private admin interface.
+
+- **Next.js 15 App Router** — page routing, server rendering, and API entry points.
+- **React 19** — reusable and interactive interface components.
+- **JavaScript** — application language.
+- **Tailwind CSS 3 and CSS custom properties** — responsive styling, themes, and colour presets.
+- **`@fontsource`** — self-hosted Plus Jakarta Sans, Instrument Serif, and JetBrains Mono fonts.
+
+### Backend
+
+The backend handles requests and server-only operations. It runs in the same Next.js application.
+
+- **Next.js route handlers** — contact and admin API endpoints.
+- **bcryptjs** — hashes the admin password before it is stored.
+- **JOSE** — signs and verifies HttpOnly admin session cookies.
+- **Zod** — validates submitted content and request data.
+
+### Database, files, and email
+
+- **Neon Postgres** — durable production storage for portfolio content, messages, and admin data.
+- **Local `.data/` files** — development fallback when `DATABASE_URL` is not set.
+- **Vercel Blob** — optional persistent storage for uploaded images in production.
+- **Resend** — optional email notifications for contact form submissions.
+
+### Motion and graphics
+
+- **GSAP with ScrollTrigger** — scroll-linked section and element animations.
+- **Lenis** — smooth wheel scrolling on supported desktop layouts.
+- **CSS 3D and a hand-written WebGL shader** — Orbit, Layers, and Liquid visual treatments. The project does not use Three.js.
+
+### Hosting
+
+- **Vercel** — hosts the Next.js application and connects it to configured production services.
+
+## Planned repository layout
+
+The application is organized into frontend and backend areas. Next.js route handlers remain under `frontend/app/api/` as the HTTP entry points; they call server-only logic from `backend/src/`.
+
+```text
+portfolio/
+├─ frontend/
+│  ├─ app/                       # Public pages, admin pages, and API route handlers
+│  ├─ components/                # Shared UI, home scenes, projects, and admin UI
+│  ├─ public/                    # Portrait, résumé, logo, and technology marks
+│  ├─ styles/                    # Global styles, theme tokens, and site styles
+│  └─ next.config.mjs
+├─ backend/
+│  └─ src/
+│     ├─ auth/                   # Password and session logic
+│     ├─ content/                # Portfolio content defaults and operations
+│     ├─ database/               # Neon and local storage adapters
+│     ├─ email/                  # Optional Resend integration
+│     ├─ storage/                # Upload handling
+│     └─ validation/             # Input schemas and validation
+├─ .data/                        # Local runtime data; ignored by Git
+├─ .env.example                 # Variable names only
+├─ package.json
+├─ README.md
+└─ PROGRESS.md
+```
+
+## Requirements
+
+- Node.js 22 or newer
+- npm
+- A Neon database for durable production data (recommended before deployment)
+
+## Installation and local setup
+
+Run these commands from the repository root:
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Create a local environment file:
+
+   **PowerShell**
+
+   ```powershell
+   Copy-Item .env.example .env.local
+   ```
+
+   **macOS or Linux**
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+3. For local development, the environment values can remain blank. The app will use `.data/` for content, messages, and the admin password hash. Keep `.data/` out of Git.
+
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000). Open `/admin` and choose a strong first admin password to initialize the private workspace.
+
+6. To create an optimized production build locally:
+
+   ```bash
+   npm run build
+   npm run start
+   ```
+
+## Environment variables
+
+`.env.example` contains variable names and no credentials. Set production values in the Vercel project settings, not in Git or this README.
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Neon Postgres connection string. Without it, local development uses `.data/`. |
+| `SESSION_SECRET` | Private random signing key with at least 32 characters. |
+| `SITE_URL` | Public HTTPS origin used for canonical URLs and sitemap entries. |
+| `BLOB_READ_WRITE_TOKEN` | Optional Vercel Blob token for durable production uploads. |
+| `RESEND_API_KEY` | Optional Resend API key for contact email notifications. |
+| `RESEND_FROM_EMAIL` | Verified sender address used by Resend. |
+
+For production, configure Neon before relying on saved content or admin credentials. Local filesystem storage is not durable on Vercel. Configure Blob if uploaded images need to persist, and verify the sender domain in Resend before enabling email notifications.
+
+## Deployment outline
+
+1. Push the repository to GitHub and import it into Vercel.
+2. Set the required environment variables in Vercel. Use Neon for durable content and admin storage.
+3. Deploy and set `SITE_URL` to the resulting HTTPS origin, then redeploy.
+4. Open `/admin` on the deployed site and create the first admin password.
+5. Test an edit, an upload if Blob is configured, and a contact message. Add a custom domain later if desired.
+
+The admin area is served from `/admin` on the same host. A separate `admin.[domain]` host is not configured.
 
 ## Portfolio content notes
 
-The portrait, logo, and résumé supplied on this computer are included in `public/`. Project descriptions and listed technologies come from the supplied GitHub profile README. Direct Event Ticket Platform and GlobeNews repository links, live demos, and project screenshots were not available, so those fields are left empty or link to the profile and are marked with TODO comments in `lib/content.js`.
+- Education is listed as Bachelor of Engineering in Information Technology, Government Engineering College, Gandhinagar, 2023–2027, CGPA 7.0/10, based on the supplied résumé.
+- Project cards use the available project descriptions and technologies. Direct repository links, live demos, and screenshots for Event Ticket Platform and GlobeNews should be added when available; no client results or performance numbers are invented.
+- The portrait, logo, résumé, and technology marks are local assets. Replace or update them through the project assets or admin upload flow as needed.
 
-The résumé confirms the GitHub profile's education details: Bachelor of Engineering in Information Technology at Government Engineering College, Gandhinagar, 2023–2027, CGPA 7.0/10. The project repository and live URLs for Event Ticket Platform and GlobeNews are not supplied yet; their case-study cards remain available with no fabricated external links. Add direct URLs and screenshots in the admin when they are available.
+## Progress and known follow-ups
+
+See [`PROGRESS.md`](./PROGRESS.md) for the ongoing checklist. The full screenshot matrix, signed-in admin browser pass, domain configuration, and production provider verification remain deployment follow-ups.
