@@ -72,3 +72,4 @@ Update this file as work continues: check completed items, add a short note only
 - [x] `a0b7a2d` — Add editable content, design previews, and SEO
 - [x] `00d8f9f` — Harden dependencies and record deploy checks
 - [x] `1533285` — Add scroll-driven home interactions
+- [x] `e5c74ba` — Align education and missing project links
