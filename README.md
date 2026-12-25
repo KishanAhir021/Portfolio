@@ -4,7 +4,7 @@ Personal portfolio and private admin app built with Next.js 15 App Router, React
 
 ## Run locally
 
-1. Install Node.js 20 or newer.
+1. Install Node.js 22 or newer.
 2. Run `npm install`.
 3. Copy `.env.example` to `.env.local`. Keep the values blank for local JSON storage, or add service credentials as described below.
 4. Run `npm run dev` and open `http://localhost:3000`.
