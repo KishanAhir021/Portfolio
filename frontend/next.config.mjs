@@ -1,5 +1,10 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingRoot: root,
+  experimental: { externalDir: true },
   poweredByHeader: false,
   images: { formats: ['image/avif', 'image/webp'], remotePatterns: [] },
   async headers() {
@@ -14,3 +19,5 @@ const nextConfig = {
   }
 };
 export default nextConfig;
+
+

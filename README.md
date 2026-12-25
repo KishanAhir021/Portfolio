@@ -62,33 +62,32 @@ The backend handles requests and server-only operations. It runs in the same Nex
 
 - **Vercel** — hosts the Next.js application and connects it to configured production services.
 
-## Planned repository layout
+## Repository structure
 
-The application is organized into frontend and backend areas. Next.js route handlers remain under `frontend/app/api/` as the HTTP entry points; they call server-only logic from `backend/src/`.
+The repository separates the Next.js frontend from server-side application modules. Next.js API route handlers live with the frontend and call backend modules for authentication, content, and persistence.
 
 ```text
 portfolio/
 ├─ frontend/
-│  ├─ app/                       # Public pages, admin pages, and API route handlers
-│  ├─ components/                # Shared UI, home scenes, projects, and admin UI
+│  ├─ app/                       # Public pages, admin pages, and API routes
+│  ├─ components/                # Shared UI, project cards, and interactive scenes
 │  ├─ public/                    # Portrait, résumé, logo, and technology marks
-│  ├─ styles/                    # Global styles, theme tokens, and site styles
-│  └─ next.config.mjs
+│  ├─ next.config.mjs
+│  ├─ postcss.config.mjs
+│  ├─ tailwind.config.js
+│  └─ jsconfig.json              # Alias for backend modules
 ├─ backend/
 │  └─ src/
-│     ├─ auth/                   # Password and session logic
-│     ├─ content/                # Portfolio content defaults and operations
-│     ├─ database/               # Neon and local storage adapters
-│     ├─ email/                  # Optional Resend integration
-│     ├─ storage/                # Upload handling
-│     └─ validation/             # Input schemas and validation
+│     ├─ auth.js                 # Password session logic
+│     ├─ content.js              # Default portfolio content
+│     └─ store.js                # Neon and local persistence
 ├─ .data/                        # Local runtime data; ignored by Git
-├─ .env.example                 # Variable names only
-├─ package.json
+├─ .env.example
+├─ package.json                 # Root scripts target the frontend app
+├─ package-lock.json
 ├─ README.md
 └─ PROGRESS.md
 ```
-
 ## Requirements
 
 - Node.js 22 or newer
@@ -170,3 +169,4 @@ The admin area is served from `/admin` on the same host. A separate `admin.[doma
 ## Progress and known follow-ups
 
 See [`PROGRESS.md`](./PROGRESS.md) for the ongoing checklist. The full screenshot matrix, signed-in admin browser pass, domain configuration, and production provider verification remain deployment follow-ups.
+

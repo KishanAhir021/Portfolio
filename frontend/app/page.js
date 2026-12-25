@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { getContent } from '../lib/store';
+import { getContent } from '@backend/store';
 import { Shell,ProjectCard } from '../components/Site';
-import { isAdmin } from '../lib/auth';
+import { isAdmin } from '@backend/auth';
 import StructuredData from '../components/StructuredData';
 import SkillMark from '../components/SkillMark';
 import DesignScenes from '../components/DesignScenes';
