@@ -21,7 +21,7 @@ Update this file as work continues: check completed items, add a short note only
 - [x] Implement horizontal pinned services and the animated process line/steps on desktop; preserve normal flow on phones.
 - [x] Keep project case-study cards polished and animated when direct repository, live, or screenshot assets are unavailable; omit empty external links.
 - [x] Use local full-colour SVG brand marks in the skills grid, including Claude, ChatGPT, Gemini, and Antigravity.
-- [ ] Implement real WebGL liquid-metal, draggable Orbit projects, moving Terrain wireframe, and separated 3D Layers scenes.
+- [x] Implement the WebGL liquid-metal scene with a CSS fallback, draggable and keyboard-controlled Orbit projects, animated Terrain wireframe, and separated 3D Layers scene. Checked all four private previews in the local browser; phone and reduced-motion pass remain open.
 
 ## Admin
 
@@ -39,7 +39,7 @@ Update this file as work continues: check completed items, add a short note only
 - [x] Upgrade Next.js to patched 15.5.31; use patched PostCSS and Sharp overrides.
 - [x] Run `npm audit --audit-level=moderate`: 0 vulnerabilities.
 - [x] Run `npm run build` successfully after final source changes.
-- [x] Re-run the production build after adding scroll scenes; build completed successfully.
+- [x] Re-run the production build after adding scroll and design scenes; build completed successfully after confirming no local dev server was listening.
 - [x] Document local setup and production service variables in README.
 - [ ] Choose the domain and set `SITE_URL` in Vercel.
 - [ ] Configure Node.js 22 or newer and set a random `SESSION_SECRET` of at least 32 characters in Vercel.
@@ -56,8 +56,9 @@ Update this file as work continues: check completed items, add a short note only
 - [x] Check for horizontal overflow at 390, 820, 1366×640, 1440×900, and 1840×900.
 - [x] Inspect dark and light screenshots on phone and desktop widths.
 - [x] Check browser console: no warnings or errors.
-- [ ] Visually inspect the new scroll scenes in a local browser. The CUA preview could not reach the local server (`ERR_CONNECTION_TIMED_OUT`); prior route and viewport checks predate these changes.
+- [x] Visually inspect the new Liquid, Orbit, Terrain, and Layers previews in a local browser at the available desktop viewport.
 - [ ] Run a full dark/light screenshot matrix at every requested viewport.
+- [ ] Re-run the requested viewport matrix against the latest design-scene changes (390, 820, 1366×640, 1440×900, and 1840×900); those widths have not been rechecked after this change.
 - [ ] Measure load time and CLS on a mid-range phone against the 2.5 s and 0.1 targets.
 - [ ] Verify Neon, Blob, and Resend with production credentials.
 
@@ -74,3 +75,10 @@ Update this file as work continues: check completed items, add a short note only
 - [x] `00d8f9f` — Harden dependencies and record deploy checks
 - [x] `1533285` — Add scroll-driven home interactions
 - [x] `e5c74ba` — Align education and missing project links
+- [ ] Commit pending WebGL, Terrain, Layers, Orbit, and checklist changes.
+
+## Current verification notes
+
+- `npm run build` passed after the latest design-scene edits.
+- The `npm run lint` script currently starts Next.js's interactive ESLint setup because no ESLint configuration exists; it was cancelled without changing project files.
+- `/admin` first-run setup renders. A signed-in pass still needs Kishan to choose the first admin password; no password was created during this check.
