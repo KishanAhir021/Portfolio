@@ -1,43 +1,70 @@
-# Portfolio deployment readiness record
+# Portfolio build checklist
 
-Last updated: 2026-12-25
+Update this file as work continues: check completed items, add a short note only when a task needs context, and keep open work unchecked.
 
-## Completed in this workspace
+## Foundation and content
 
-- Built the Next.js 15.5.31 App Router project with React 19, Tailwind CSS 3, self-hosted fonts, Lenis, GSAP, and responsive CSS design treatments.
-- Added the home page, project index and case studies, services, about, contact, and designed 404 pages.
-- Added the supplied portrait, SVG logo, and résumé PDF under `public/`.
-- Added first-run admin setup UI, sign-in/session routes, password change and logout routes, content editing, project order/visibility controls, design/theme controls, message inbox, and upload endpoint.
-- Added local `.data` persistence and Neon key/value persistence, plus Vercel Blob and Resend integrations behind environment variables.
-- Added robots, sitemap, page metadata/canonicals, Open Graph metadata, structured data, admin noindex, and security headers.
-- Added `README.md` and `.env.example`. No deployment or publishing was performed.
-- Committed local work as `f269995` and `a0b7a2d` before the dependency hardening changes; the current final changes still need a final commit.
+- [x] Create Next.js 15 App Router project with React 19, JavaScript, Tailwind CSS 3, and self-hosted fonts.
+- [x] Add local `.data` persistence and Neon key/value storage.
+- [x] Add supplied portrait, SVG logo, and résumé PDF to `public/`.
+- [x] Seed profile, services, projects, process steps, education, skills, and FAQs.
+- [x] Keep unavailable project details blank and add TODO comments for missing direct repo links, live links, and screenshots.
 
-## Verification completed
+## Public site
 
-- `npm install` completed and generated `package-lock.json`.
-- `npm audit --audit-level=moderate` reported **0 vulnerabilities** after upgrading to patched Next 15.5.31 and Vercel Blob 3.0.1 and pinning patched PostCSS and Sharp versions.
-- `npm run build` passed on the final source, including compile, type checks, static page generation, and trace collection.
-- Production server route checks passed for `/`, `/projects`, a project case study, `/services`, `/about`, `/contact`, `/admin`, `/robots.txt`, and `/sitemap.xml`; the not-found route rendered its designed 404.
-- The project filter reduced the list to the selected category.
-- At widths 390, 820, 1366×640, 1440×900, and 1840×900, the browser reported no horizontal overflow. Dark and light theme screenshots were inspected across phone and desktop sizes.
-- The first-run admin screen rendered. `/api/admin/status` reported unconfigured and unauthenticated; `/api/admin/content` returned 401 without a session.
-- Browser console check returned no warnings or errors.
+- [x] Build home, projects, project case study, services, about, contact, and 404 pages.
+- [x] Add responsive layout, dark/light theme switch, project filtering, CSS tilt, pointer spotlight, and reduced-motion handling.
+- [x] Add CSS visual treatments and authenticated previews for Blueprint, Liquid, Orbit, Terrain, and Layers.
+- [x] Add contact form, local message inbox storage, optional Resend email notification, and spam checks.
+- [x] Add robots.txt, sitemap, per-page metadata, canonical links, Open Graph metadata, and structured data.
+- [ ] Implement the requested pinned project stacking transition.
+- [ ] Implement horizontal pinned services and the pinned animated process timeline.
+- [ ] Implement real WebGL liquid-metal, draggable Orbit projects, moving Terrain wireframe, and separated 3D Layers scenes.
 
-## Remaining before production launch
+## Admin
 
-1. Set `SITE_URL` to the final HTTPS domain after choosing it. The admin currently lives at `/admin` on the same host; no `admin.[domain]` DNS mapping or separate admin host is configured.
-2. In Vercel, set Node.js 22 or newer and configure `SESSION_SECRET` with at least 32 random characters.
-3. Create a Neon database, add `DATABASE_URL` to Vercel, and confirm the content table initializes in the deployed environment.
-4. Add `BLOB_READ_WRITE_TOKEN` if admin uploads should persist on Vercel. Local uploads to `public/uploads` are not durable on Vercel.
-5. Add and verify `RESEND_API_KEY` and `RESEND_FROM_EMAIL` if contact email notifications are wanted.
-6. On the deployed `/admin`, create the first admin password and verify sign-in, editing, uploads, and message notifications. The password flow was not exercised in this workspace.
-7. Supply direct Event Ticket Platform and GlobeNews repository URLs, live demo URLs, and project screenshots if available. Those optional fields are empty or use the profile URL; TODO comments are in `lib/content.js`.
-8. Confirm education details against the résumé. The résumé file is included, but the displayed education details were taken from the GitHub README and the PDF text was not extracted in this pass.
-9. Run field performance checks (including the 2.5 s and CLS targets) on a mid-range phone and verify the production domain’s DNS/TLS after deployment.
+- [x] Add first-run setup, sign-in, signed HttpOnly sessions, password change, and logout routes.
+- [x] Add profile, services, process, experience, education, skills, FAQ, and SEO editing.
+- [x] Add project visibility and ordering controls, theme/accent controls, design previews, message inbox, and image upload route.
+- [x] Protect admin APIs; unauthenticated content request returned HTTP 401.
+- [ ] Complete a signed-in browser pass for setup, login, edits, logout, uploads, and message management.
+- [ ] Configure a separate `admin.[domain]` host if desired. Current admin route is `/admin` on the main host.
 
-## Requested effects not fully implemented yet
+## Security and deployment
 
-- Blueprint and the four alternate designs have CSS-based visual treatments and admin previews. The requested real WebGL liquid-metal shader, draggable Orbit ring, moving Terrain wireframe, and separated 3D Layers scene are still outstanding.
-- Project rows do not yet use the requested pinned stacking transition. Services and the process section are responsive but are not pinned/side-scrolling with the full step-by-step animated drawing described in the brief.
-- The browser pass covered the requested viewport widths and theme modes, but it was not a full automated screenshot matrix for every width/theme combination.
+- [x] Add `.env.example` with variable names only and keep `.env*` ignored.
+- [x] Add password hashing, signed sessions, server-side validation, upload type/size checks, rate checks, and security headers.
+- [x] Upgrade Next.js to patched 15.5.31; use patched PostCSS and Sharp overrides.
+- [x] Run `npm audit --audit-level=moderate`: 0 vulnerabilities.
+- [x] Run `npm run build` successfully after final source changes.
+- [x] Document local setup and production service variables in README.
+- [ ] Choose the domain and set `SITE_URL` in Vercel.
+- [ ] Configure Node.js 22 or newer and set a random `SESSION_SECRET` of at least 32 characters in Vercel.
+- [ ] Create a Neon database and set `DATABASE_URL` for durable production content.
+- [ ] Set `BLOB_READ_WRITE_TOKEN` for durable Vercel uploads, if needed.
+- [ ] Set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` for contact notifications, if needed.
+- [ ] Deploy and create the first admin password at `/admin`.
+- [ ] Verify the deployed database, uploads, contact notifications, DNS, and TLS.
+
+## Verification
+
+- [x] Smoke-check `/`, `/projects`, a project case study, `/services`, `/about`, `/contact`, `/admin`, `/robots.txt`, `/sitemap.xml`, and the designed 404 in a production browser.
+- [x] Verify the project category filter.
+- [x] Check for horizontal overflow at 390, 820, 1366×640, 1440×900, and 1840×900.
+- [x] Inspect dark and light screenshots on phone and desktop widths.
+- [x] Check browser console: no warnings or errors.
+- [ ] Run a full dark/light screenshot matrix at every requested viewport.
+- [ ] Measure load time and CLS on a mid-range phone against the 2.5 s and 0.1 targets.
+- [ ] Verify Neon, Blob, and Resend with production credentials.
+
+## Content to confirm or supply
+
+- [ ] Confirm education details against the supplied résumé PDF. The file is included; the shown details came from the GitHub profile README.
+- [ ] Supply direct Event Ticket Platform and GlobeNews repository URLs, live demos, and screenshots if available.
+- [ ] Supply the final domain when chosen.
+
+## Local commits
+
+- [x] `f269995` — Build personal portfolio and admin foundation
+- [x] `a0b7a2d` — Add editable content, design previews, and SEO
+- [x] `00d8f9f` — Harden dependencies and record deploy checks
