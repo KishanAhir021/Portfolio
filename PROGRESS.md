@@ -70,4 +70,4 @@ Update this file as work continues: check completed items, add a short note only
 - [x] `f269995` — Build personal portfolio and admin foundation
 - [x] `a0b7a2d` — Add editable content, design previews, and SEO
 - [x] `00d8f9f` — Harden dependencies and record deploy checks
-- [ ] Commit the scroll scene implementation and updated checklist.
+- [x] `1533285` — Add scroll-driven home interactions
