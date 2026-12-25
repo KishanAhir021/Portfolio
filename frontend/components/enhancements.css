@@ -58,3 +58,13 @@
 @media(max-width:900px){.site-design-liquid .liquid-scene{right:4%;top:82px;width:280px}}
 @media(max-width:640px){.site-design-liquid .liquid-scene{right:3%;top:66px;width:215px}.site-design-liquid .liquid-orb{inset:8%}}
 @media(prefers-reduced-motion:reduce){.site-design-liquid .liquid-orb{animation:none}}
+
+/* Hero layout fixes */
+.hero-left h1{letter-spacing:-.04em;word-spacing:.08em}
+.hero-coord{display:none}
+@media(min-width:701px){
+  .hero-left h1{font-size:clamp(2.4rem,3.9vw,4.4rem)}
+  .cursor-two{top:200px}
+  .hero-name{right:40px}
+  .cursor-three{top:480px;left:calc(50% - 215px)}
+}
