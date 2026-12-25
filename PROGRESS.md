@@ -20,6 +20,7 @@ Update this file as work continues: check completed items, add a short note only
 - [x] Implement pinned project stacking on desktop, with regular cards on phones and for reduced motion.
 - [x] Implement horizontal pinned services and the animated process line/steps on desktop; preserve normal flow on phones.
 - [x] Keep project case-study cards polished and animated when direct repository, live, or screenshot assets are unavailable; omit empty external links.
+- [x] Use local full-colour SVG brand marks in the skills grid, including Claude, ChatGPT, Gemini, and Antigravity.
 - [ ] Implement real WebGL liquid-metal, draggable Orbit projects, moving Terrain wireframe, and separated 3D Layers scenes.
 
 ## Admin
