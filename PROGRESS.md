@@ -19,6 +19,7 @@ Update this file as work continues: check completed items, add a short note only
 - [x] Add robots.txt, sitemap, per-page metadata, canonical links, Open Graph metadata, and structured data.
 - [x] Implement pinned project stacking on desktop, with regular cards on phones and for reduced motion.
 - [x] Implement horizontal pinned services and the animated process line/steps on desktop; preserve normal flow on phones.
+- [x] Keep project case-study cards polished and animated when direct repository, live, or screenshot assets are unavailable; omit empty external links.
 - [ ] Implement real WebGL liquid-metal, draggable Orbit projects, moving Terrain wireframe, and separated 3D Layers scenes.
 
 ## Admin
@@ -61,7 +62,7 @@ Update this file as work continues: check completed items, add a short note only
 
 ## Content to confirm or supply
 
-- [ ] Confirm education details against the supplied résumé PDF. The file is included; the shown details came from the GitHub profile README.
+- [x] Confirm education against the supplied résumé: Bachelor of Engineering in Information Technology, Government Engineering College, Gandhinagar, 2023–2027, CGPA 7.0/10. The GitHub README and résumé agree; the résumé supplies the full degree name and start year.
 - [ ] Supply direct Event Ticket Platform and GlobeNews repository URLs, live demos, and screenshots if available.
 - [ ] Supply the final domain when chosen.
 
