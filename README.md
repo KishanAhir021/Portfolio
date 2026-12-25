@@ -171,3 +171,6 @@ The admin area is served from `/admin` on the same host. A separate `admin.[doma
 
 See [`PROGRESS.md`](./PROGRESS.md) for the ongoing checklist. The full screenshot matrix, signed-in admin browser pass, domain configuration, and production provider verification remain deployment follow-ups.
 
+
+Deployed on Vercel.
+
